@@ -1,8 +1,22 @@
 package it.aulab.selfworkspringdata.repositories;
 
+import it.aulab.selfworkspringdata.models.Author;
 import it.aulab.selfworkspringdata.models.Post;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
-public interface PostRepository extends CrudRepository<Post, Long> {
+import java.util.List;
 
+public interface PostRepository extends CrudRepository<Post, Long> {
+    List<Post> findByTitle(String title);
+
+    List<Post> findByAuthor(Author author);
+
+    List<Post> findByAuthorName(String name);
+
+    @Query(value = "SELECT * FROM posts p WHERE p.title = 'Primo post'", nativeQuery = true)
+    List<Post> postWithSameTitle();
+
+    @Query("SELECT p FROM Post p WHERE p.title = 'Primo post'")
+    List<Post> postWithSameTitleNonNative();
 }

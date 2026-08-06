@@ -1,8 +1,22 @@
 package it.aulab.selfworkspringdata.repositories;
 
 import it.aulab.selfworkspringdata.models.Comment;
+import it.aulab.selfworkspringdata.models.Post;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
-public interface CommentRepository extends CrudRepository<Comment, Long> {
+import java.util.List;
 
+public interface CommentRepository extends CrudRepository<Comment, Long> {
+    List<Comment> findByEmail(String email);
+
+    List<Comment> findByPost(Post post);
+
+    List<Comment> findByPostId(Long postId);
+
+    @Query(value = "SELECT * FROM comments c WHERE c.email = 'commentatore@test.it'", nativeQuery = true)
+    List<Comment> commentWithSameEmail();
+
+    @Query("SELECT c FROM Comment c WHERE c.email = 'commentatore@test.it'")
+    List<Comment> commentWithSameEmailNonNative();
 }
